@@ -1,0 +1,7 @@
+.DS_Store
+# LaTeX
+rapport/*.aux
+rapport/*.log
+rapport/*.out
+rapport/*.toc
+rapport/*.tex.bak
