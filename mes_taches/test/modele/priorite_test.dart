@@ -9,7 +9,7 @@ void main() {
       expect(prioriteDepuisCode('high'), Priorite.haute);
     });
 
-    test('un code inconnu, mal cassé ou vide donne null', () {
+    test('un code inconnu, de mauvaise casse ou vide donne null', () {
       expect(prioriteDepuisCode('urgent'), isNull);
       expect(prioriteDepuisCode('High'), isNull);
       expect(prioriteDepuisCode(''), isNull);

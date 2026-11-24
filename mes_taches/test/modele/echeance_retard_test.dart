@@ -45,8 +45,13 @@ void main() {
     });
 
     test('un jour hors de 1..7 est refusé à la construction', () {
-      expect(() => EcheanceHebdomadaire(0), throwsRangeError);
-      expect(() => EcheanceHebdomadaire(8), throwsRangeError);
+      // La RangeError doit venir du contrôle du paramètre « jour », pas d'un
+      // accès hors limites ailleurs (nomsDesJours[-1], par exemple).
+      final refusDuJour = throwsA(
+        isA<RangeError>().having((e) => e.name, 'name', 'jour'),
+      );
+      expect(() => EcheanceHebdomadaire(0), refusDuJour);
+      expect(() => EcheanceHebdomadaire(8), refusDuJour);
       expect(EcheanceHebdomadaire(7).jour, DateTime.sunday);
     });
   });

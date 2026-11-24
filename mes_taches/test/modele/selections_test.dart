@@ -60,15 +60,19 @@ void main() {
       expect(aFaire(exempleDuSujet()).where((x) => x.faite), isEmpty);
     });
 
-    test('à priorité égale, l\'ordre est celui des titres', () {
-      final taches = [
-        t('Zèbre', Priorite.normale),
-        t('arrosoir', Priorite.normale),
-        t('Moto', Priorite.normale),
-      ];
+    test(
+      'à priorité égale, l\'ordre est celui des titres (String.compareTo)',
+      () {
+        final taches = [
+          t('Zèbre', Priorite.normale),
+          t('Arrosoir', Priorite.normale),
+          t('Moto', Priorite.normale),
+          t('moto', Priorite.normale),
+        ];
 
-      expect(titres(aFaire(taches)), ['arrosoir', 'Moto', 'Zèbre']);
-    });
+        expect(titres(aFaire(taches)), ['Arrosoir', 'Moto', 'Zèbre', 'moto']);
+      },
+    );
 
     test('la collection reçue n\'est pas modifiée', () {
       final recue = exempleDuSujet();

@@ -169,9 +169,7 @@ List<Tache> tachesDepuisTexteJson(String texte) {
 bool estEnRetard(Tache tache, {required DateTime aujourdhui}) {
   if (tache.faite) return false;
   return switch (tache.echeance) {
-    EcheanceDatee(:final jour) => jour.isBefore(
-      DateTime(aujourdhui.year, aujourdhui.month, aujourdhui.day),
-    ),
+    EcheanceDatee(:final jour) => estAvantLeJour(jour, aujourdhui),
     SansEcheance() || EcheanceHebdomadaire() => false,
   };
 }

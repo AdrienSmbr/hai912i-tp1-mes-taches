@@ -15,6 +15,14 @@ const nomsDesJours = [
 /// Nom en minuscules du jour [jour] (1 pour lundi, 7 pour dimanche).
 String nomDuJour(int jour) => nomsDesJours[jour - 1];
 
+/// Vrai si le jour calendaire de [date] est strictement antérieur à celui de
+/// [aujourdhui] ; l'heure ne compte pas.
+bool estAvantLeJour(DateTime date, DateTime aujourdhui) => DateTime(
+  date.year,
+  date.month,
+  date.day,
+).isBefore(DateTime(aujourdhui.year, aujourdhui.month, aujourdhui.day));
+
 /// Une hiérarchie scellée : le compilateur connaît ses trois sous-classes et
 /// vérifie que chaque `switch` sur une échéance les traite toutes.
 sealed class Echeance {

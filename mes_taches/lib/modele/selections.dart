@@ -17,7 +17,8 @@ import 'tache.dart';
 }
 
 /// Compare deux titres sans tenir compte de la casse, puis avec, pour un ordre
-/// total et stable d'une exécution à l'autre.
+/// total. Sert aux tris d'affichage (G3) ; `aFaire` garde l'ordre naturel des
+/// chaînes (`String.compareTo`), le plus littéral pour « par titre ».
 int comparerTitres(String a, String b) {
   final sansCasse = a.toLowerCase().compareTo(b.toLowerCase());
   return sansCasse != 0 ? sansCasse : a.compareTo(b);
@@ -36,7 +37,7 @@ List<Tache> aFaire(
   ];
   resultat.sort((a, b) {
     final parPriorite = b.priorite.compareTo(a.priorite);
-    return parPriorite != 0 ? parPriorite : comparerTitres(a.titre, b.titre);
+    return parPriorite != 0 ? parPriorite : a.titre.compareTo(b.titre);
   });
   return resultat;
 }
